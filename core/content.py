@@ -27,9 +27,9 @@ WHY = [("Clear levy per tonne", "Published rates, so you know the cost before yo
        ("Online filing and tracking", "Declare, pay and follow every filing from one dashboard."),
        ("Responsible disposal", "Waste is treated, recycled or disposed of to environmental standards.")]
 STATS = [("6", "Levy categories"), ("15", "Waste services"), ("24/7", "Online dashboard"), ("100%", "Online filing and payment")]
-AREAS = ["Lafia", "Keffi", "Karu", "Akwanga", "Nasarawa", "Doma", "Wamba", "Toto", "Obi", "Keana", "Awe"]
+AREAS = ["Lagos", "Ibadan", "Abuja", "Kogi", "Adamawa", "Bayelsa", "Ondo", "Ekiti", "Delta", "Kaduna", "Akwa-Ibom"]
 WORKS = [
-    ("Inventory of e-waste across Nasarawa State", "core/img/ewaste-facility.webp"),
+    ("Inventory of e-waste across Nigeria", "core/img/ewaste-facility.webp"),
     ("Safe e-waste handling technology and regulation drafting", "core/img/ewaste-workbench.webp"),
     ("E-waste sensitisation, training and workshops", "core/img/training.webp"),
     ("Environmental assessment of fuel stations, banks and tank farms", "core/img/industrial-plant.webp"),
@@ -37,8 +37,8 @@ WORKS = [
     ("LPG operator monitoring and capacity building", "core/img/recycling-compost.webp"),
 ]
 REVIEWS = [  # SAMPLE: replace with real customer reviews
-    ("Resident, Lafia", "Filing and paying was quick, and I could see my declaration status straight away."),
-    ("Facility manager, Karu", "The rates are clear and the dashboard keeps every filing in one place."),
+    ("Resident, Lagos", "Filing and paying was quick, and I could see my declaration status straight away."),
+    ("Facility manager, Kogi", "The rates are clear and the dashboard keeps every filing in one place."),
 ]
 FAQS = [
     ("What types of waste do you handle?", "Residential, commercial, industrial, e-waste, hazardous waste, plastics, organics and liquid effluent. See the Services page for the full list."),
