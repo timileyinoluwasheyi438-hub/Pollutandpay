@@ -34,3 +34,12 @@
   height: 56px;
   width: auto;
 }
+
+@media(max-width:900px){
+  .bar{gap:.5rem}
+  .brand img{height:44px}
+  .auth .btn,.auth .link{white-space:nowrap;padding:.5rem .8rem;font-size:.9rem}
+  .burger{padding:.35rem .7rem;font-size:.9rem}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:1.5rem 1rem}
+  .statrow b{font-size:2.1rem}
+}
