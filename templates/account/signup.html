@@ -6,15 +6,14 @@
 <section class="auth">
   <div class="auth-card">
     <h1>Create account</h1>
-    <p class="auth-sub">Join Pollute and Pay for cleaner containers and cleaner cities.</p>
-    <form method="post" action="{% url 'account_signup' %}">
-      {% csrf_token %}
-      {{ form.as_p }}
-      {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
-      <button type="submit" class="auth-btn">Sign Up</button>
-    </form>
-    <div class="auth-or"><span>or</span></div>
-    <a class="auth-google" href="{% provider_login_url 'google' %}">Continue with Google</a>
+    <p class="auth-sub">Join Pollute and Pay with your Google account.</p>
+    {% get_providers as providers %}
+    {% if providers %}
+      <a class="auth-google" href="{% provider_login_url 'google' %}">Continue with Google</a>
+    {% else %}
+      <span class="auth-google" style="display:block;opacity:.5">Continue with Google</span>
+      <p class="auth-sub" style="margin-top:8px;text-align:center">Google sign-in isn’t set up yet.</p>
+    {% endif %}
     <p class="auth-foot">Already have an account? <a href="{% url 'account_login' %}">Sign in</a></p>
   </div>
 </section>

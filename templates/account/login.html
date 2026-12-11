@@ -7,15 +7,23 @@
   <div class="auth-card">
     <h1>Welcome back</h1>
     <p class="auth-sub">Sign in to your Pollute and Pay account.</p>
-    <form method="post" action="{% url 'account_login' %}">
-      {% csrf_token %}
-      {{ form.as_p }}
-      {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
-      <button type="submit" class="auth-btn">Sign In</button>
-    </form>
-    <p class="auth-links"><a href="{% url 'account_reset_password' %}">Forgot your password?</a></p>
-    <div class="auth-or"><span>or</span></div>
-    <a class="auth-google" href="{% provider_login_url 'google' %}">Continue with Google</a>
+    {% get_providers as providers %}
+    {% if providers %}
+      <a class="auth-google" href="{% provider_login_url 'google' %}">Continue with Google</a>
+    {% else %}
+      <span class="auth-google" style="display:block;opacity:.5">Continue with Google</span>
+      <p class="auth-sub" style="margin-top:8px;text-align:center">Google sign-in isn’t set up yet.</p>
+    {% endif %}
+    <details {% if form.errors %}open{% endif %} style="margin-top:22px">
+      <summary style="cursor:pointer;text-align:center;margin-bottom:16px">Sign in with email instead</summary>
+      <form method="post" action="{% url 'account_login' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+        <button type="submit" class="auth-btn">Sign In</button>
+      </form>
+      <p class="auth-links"><a href="{% url 'account_reset_password' %}">Forgot your password?</a></p>
+    </details>
     <p class="auth-foot">No account yet? <a href="{% url 'account_signup' %}">Sign up</a></p>
   </div>
 </section>
