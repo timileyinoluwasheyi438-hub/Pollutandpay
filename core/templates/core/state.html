@@ -1,0 +1,33 @@
+{% extends "core/base.html" %}
+{% block title %}{{ state.name }} | Articles | Pollute and Pay{% endblock %}
+{% block content %}
+<section class="phead"><div class="wrap">
+  <p class="crumb"><a href="{% url 'articles' %}">Articles</a> / {{ state.name }}</p>
+  <h1>{{ state.name }}</h1>
+  {% if state.blurb %}<p>{{ state.blurb }}</p>{% endif %}
+</div></section>
+
+{% if state.video_url %}
+<section class="sec"><div class="wrap">
+  <div class="vid" data-a="up">
+    <video controls playsinline preload="metadata"{% if state.video_poster_url %} poster="{{ state.video_poster_url }}"{% endif %} src="{{ state.video_url }}"></video>
+    {% if state.video_title %}<p class="vcap">{{ state.video_title }}</p>{% endif %}
+  </div>
+</div></section>
+{% endif %}
+
+<section class="sec tint"><div class="wrap">
+  <h2>What we have done in {{ state.name }}</h2>
+  <div class="ngrid">
+    {% for a in news %}
+    <article class="ncard" data-a="up">
+      {% if a.image_url %}<img src="{{ a.image_url }}" alt="{{ a.title }}" loading="lazy">{% endif %}
+      <div><small>{{ a.date|date:"j M Y" }}{% if a.source_name %} · {{ a.source_name }}{% endif %}</small>
+        <h3>{{ a.title }}</h3><p>{{ a.summary }}</p>
+        {% if a.source_url %}<a href="{{ a.source_url }}" target="_blank" rel="noopener noreferrer"><b>Read at {{ a.source_name|default:"source" }} →</b></a>
+        {% else %}<a href="{% url 'article_detail' a.slug %}"><b>Read more →</b></a>{% endif %}</div>
+    </article>
+    {% empty %}<p>News from {{ state.name }} will appear here.</p>{% endfor %}
+  </div>
+</div></section>
+{% endblock %}

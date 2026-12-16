@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+{% block title %}Articles | Pollute and Pay{% endblock %}
+{% block content %}
+<section class="phead"><div class="wrap">
+  <h1>Articles</h1>
+  <p>News, updates and explainers from Pollute and Pay across Nigeria.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>States we work in</h2>
+  <div class="sgrid">
+    {% for s in states %}
+    <a class="scard" href="{% url 'state_page' s.slug %}" data-a="up">
+      {% if s.cover_url %}<img src="{{ s.cover_url }}" alt="{{ s.name }}" loading="lazy">{% endif %}
+      <div><h3>{{ s.name }}</h3>{% if s.blurb %}<p>{{ s.blurb }}</p>{% endif %}<p><b>View news →</b></p></div>
+    </a>
+    {% empty %}<p>No states added yet.</p>{% endfor %}
+  </div>
+</div></section>
+
+{% if explainers %}
+<section class="sec tint"><div class="wrap">
+  <h2>Explainers</h2>
+  <div class="ngrid">
+    {% for a in explainers %}
+    <article class="ncard" data-a="up">
+      {% if a.image_url %}<img src="{{ a.image_url }}" alt="{{ a.title }}" loading="lazy">{% endif %}
+      <div><small>{{ a.date|date:"j M Y" }}</small><h3>{{ a.title }}</h3>
+        <p>{{ a.summary }}</p>
+        <a href="{% url 'article_detail' a.slug %}"><b>Read more →</b></a></div>
+    </article>
+    {% endfor %}
+  </div>
+</div></section>
+{% endif %}
+{% endblock %}

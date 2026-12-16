@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+{% load articletext %}
+{% block title %}{{ article.title }} | Pollute and Pay{% endblock %}
+{% block content %}
+<section class="phead"><div class="wrap">
+  <p class="crumb"><a href="{% url 'articles' %}">Articles</a>{% if article.state %} / <a href="{% url 'state_page' article.state.slug %}">{{ article.state.name }}</a>{% endif %}</p>
+  <h1>{{ article.title }}</h1>
+  <p>{{ article.date|date:"j F Y" }}</p>
+</div></section>
+<section class="sec"><div class="wrap">
+  {% if article.image_url %}<img class="photo" src="{{ article.image_url }}" alt="{{ article.title }}" style="margin-bottom:2rem">{% endif %}
+  <div class="prose">
+    {% if article.body %}{{ article.body|article_text }}{% else %}<p>{{ article.summary }}</p>{% endif %}
+    {% if article.source_url %}<p><a href="{{ article.source_url }}" target="_blank" rel="noopener noreferrer"><b>Read the original{% if article.source_name %} at {{ article.source_name }}{% endif %} →</b></a></p>{% endif %}
+    <p><a class="btn ghost-d" href="{% url 'articles' %}">← Back to Articles</a></p>
+  </div>
+</div></section>
+{% endblock %}
