@@ -20,7 +20,7 @@ from django.views.decorators.http import require_POST
 import requests
 import resend
 
-from .models import RATES, Declaration
+from .models import RATES, Declaration, State, Article
 
 PAYSTACK = "https://api.paystack.co/transaction"
 _URL_VALIDATOR = URLValidator(schemes=["http", "https"])
@@ -257,3 +257,19 @@ def pay_callback(request):
     else:
         messages.error(request, "Payment not confirmed.")
     return redirect("dashboard")
+def articles(request):
+    return render(request, "core/articles.html", {
+        "states": State.objects.filter(active=True),
+        "explainers": Article.objects.filter(kind=Article.EXPLAINER, published=True),
+    })
+
+
+def state_page(request, slug):
+    state = get_object_or_404(State, slug=slug, active=True)
+    news = state.articles.filter(published=True)
+    return render(request, "core/state.html", {"state": state, "news": news})
+
+
+def article_detail(request, slug):
+    a = get_object_or_404(Article, slug=slug, published=True)
+    return render(request, "core/article_detail.html", {"article": a})
