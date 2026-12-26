@@ -1,10 +1,14 @@
 {% extends "core/base.html" %}
+{% load static %}
 {% block title %}{{ state.name }} | Articles | Pollute and Pay{% endblock %}
 {% block content %}
-<section class="phead"><div class="wrap">
-  <p class="crumb"><a href="{% url 'articles' %}">Articles</a> / {{ state.name }}</p>
-  <h1>{{ state.name }}</h1>
-  {% if state.blurb %}<p>{{ state.blurb }}</p>{% endif %}
+<section class="phead"><div class="wrap pheadin">
+  <div>
+    <p class="crumb"><a href="{% url 'home' %}">Home</a> / <a href="{% url 'articles' %}">Articles</a> / {{ state.name }}</p>
+    <h1>{{ state.name }}</h1>
+    {% if state.blurb %}<p class="lead">{{ state.blurb }}</p>{% endif %}
+  </div>
+  <span class="zm"><img src="{% if state.cover_url %}{{ state.cover_url }}{% else %}{% static 'core/img/articles-header.jpg' %}{% endif %}" alt="{{ state.name }}"></span>
 </div></section>
 
 {% if state.video_url %}

@@ -1,9 +1,14 @@
 {% extends "core/base.html" %}
+{% load static %}
 {% block title %}Articles | Pollute and Pay{% endblock %}
 {% block content %}
-<section class="phead"><div class="wrap">
-  <h1>Articles</h1>
-  <p>News, updates and explainers from Pollute and Pay across Nigeria.</p>
+<section class="phead"><div class="wrap pheadin">
+  <div>
+    <p class="crumb"><a href="{% url 'home' %}">Home</a> / Articles</p>
+    <h1>Articles</h1>
+    <p class="lead">News, updates and explainers from Pollute and Pay across Nigeria.</p>
+  </div>
+  <span class="zm"><img src="{% static 'core/img/articles-header.jpg' %}" alt="Articles"></span>
 </div></section>
 
 <section class="sec"><div class="wrap">
